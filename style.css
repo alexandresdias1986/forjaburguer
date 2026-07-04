@@ -1,0 +1,450 @@
+/* ==========================================
+   RESET DE ESTILOS PADRÃO
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Open Sans', sans-serif;
+    color: #e0e0e0;
+    background-color: #121214; /* Preto fosco de fundo */
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+}
+
+/* ==========================================
+   PALETA DE CORES (FORJA / INDUSTRIAL / BRASA)
+   ========================================== */
+:root {
+    --fogo: #E65F19;         /* Laranja brasa */
+    --fogo-escuro: #b8430a;  /* Laranja escuro para hovers */
+    --ouro: #F3B31C;         /* Amarelo ouro para destaques */
+    --ferro: #1A1B1F;        /* Grafite escuro / ferro */
+    --aco: #2E3035;          /* Cinza aço para os cards */
+    --claro: #ffffff;
+}
+
+.txt-fogo { color: var(--fogo); }
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 0;
+}
+
+/* ==========================================
+   BARRA DE NAVEGAÇÃO
+   ========================================== */
+.navbar {
+    background-color: var(--ferro);
+    border-bottom: 3px solid var(--fogo);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+}
+
+.logo {
+    font-family: 'Bangers', cursive; /* Fonte robusta/impacto */
+    font-size: 2.2rem;
+    letter-spacing: 1.5px;
+    color: var(--claro);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li { margin-left: 25px; }
+
+.nav-links a {
+    text-decoration: none;
+    color: #bbb;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--ouro); }
+
+/* ==========================================
+   SEÇÃO HERO (PRINCIPAL)
+   ========================================== */
+.hero {
+    background: linear-gradient(rgba(18, 18, 20, 0.8), rgba(18, 18, 20, 0.95)), 
+                url('https://images.unsplash.com/photo-1521305916504-4a1121188589?w=1200&auto=format&fit=crop') no-repeat center center/cover;
+    margin-top: 75px;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 40px 0;
+}
+
+.hero-texto {
+    flex: 1;
+    min-width: 300px;
+}
+
+.hero-texto h1 {
+    font-size: 3.5rem;
+    color: var(--claro);
+    text-transform: uppercase;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+}
+
+.slogan {
+    font-size: 1.2rem;
+    color: #ccc;
+    margin-bottom: 35px;
+}
+
+.btn-principal {
+    display: inline-block;
+    background-color: var(--fogo);
+    color: var(--claro);
+    padding: 14px 35px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    text-transform: uppercase;
+    box-shadow: 0 4px 15px rgba(230, 95, 25, 0.4);
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-principal:hover {
+    background-color: var(--fogo-escuro);
+    transform: translateY(-2px);
+}
+
+.hero-imagem {
+    flex: 1;
+    min-width: 300px;
+    text-align: center;
+}
+
+.hero-imagem img {
+    max-width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 4px solid var(--aco);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+}
+
+/* ==========================================
+   ELEMENTOS GENÉRICOS DE SEÇÃO
+   ========================================== */
+h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    color: var(--claro);
+    margin-bottom: 10px;
+}
+
+.linha-decorativa {
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(to right, var(--fogo), var(--ouro));
+    border: none;
+    margin: 0 auto 25px auto;
+}
+
+.subtitulo-secao {
+    text-align: center;
+    color: #aaa;
+    margin-bottom: 45px;
+}
+
+/* ==========================================
+   SEÇÃO CARDÁPIO (RESPONSIVO EM GRADE)
+   ========================================== */
+.cardapio {
+    background-color: var(--ferro);
+}
+
+.grid-cardapio {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.card-item {
+    background-color: var(--aco);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: transform 0.3s;
+}
+
+.card-item:hover {
+    transform: translateY(-5px);
+    border-color: var(--fogo);
+}
+
+.foto-item {
+    height: 220px;
+    width: 100%;
+    overflow: hidden;
+}
+
+.foto-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.card-item:hover .foto-item img {
+    transform: scale(1.05);
+}
+
+.info-item {
+    padding: 20px;
+}
+
+.info-item h3 {
+    font-size: 1.4rem;
+    color: var(--claro);
+    margin-bottom: 10px;
+}
+
+.ingredientes {
+    font-size: 0.9rem;
+    color: #b0b0b5;
+    height: 75px; /* Mantém o alinhamento dos textos */
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.preco-bloco {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.preco {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ouro);
+}
+
+.btn-pedir {
+    background-color: transparent;
+    border: 2px solid var(--fogo);
+    color: var(--claro);
+    padding: 6px 18px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    transition: background-color 0.3s;
+}
+
+.btn-pedir:hover {
+    background-color: var(--fogo);
+}
+
+/* ==========================================
+   SEÇÃO INSTAGRAM COM QR CODE
+   ========================================== */
+.instagram-secao {
+    background-color: #121214;
+}
+
+.insta-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.insta-texto {
+    flex: 2;
+    min-width: 300px;
+}
+
+.insta-texto h2 { text-align: left; }
+.linha-decorativa.lateral { margin: 0 0 25px 0; }
+
+.insta-texto p {
+    color: #bbb;
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+}
+
+.btn-insta {
+    display: inline-block;
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    color: var(--claro);
+    padding: 12px 30px;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 6px;
+    box-shadow: 0 4px 15px rgba(220, 39, 67, 0.3);
+    transition: transform 0.2s;
+}
+
+.btn-insta:hover { transform: scale(1.03); }
+
+.insta-qrcode {
+    flex: 1;
+    min-width: 200px;
+    background-color: var(--ferro);
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    border: 2px dashed var(--ouro);
+}
+
+.label-qr {
+    font-size: 0.85rem;
+    color: #aaa;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.img-qrcode {
+    width: 160px;
+    height: 160px;
+    border-radius: 8px;
+    background-color: #fff; /* Fundo branco ajuda na leitura do QR code */
+    padding: 5px;
+    object-fit: contain;
+}
+
+/* ==========================================
+   SEÇÃO CONTATO (WHATSAPP PREMIUM)
+   ========================================== */
+.contato {
+    background-color: var(--ferro);
+    text-align: center;
+    border-top: 2px solid rgba(255,255,255,0.05);
+}
+
+.bloco-whatsapp {
+    margin-top: 35px;
+}
+
+.atendimento-txt {
+    color: #bbb;
+    margin-bottom: 25px;
+}
+
+.btn-whats {
+    display: inline-block;
+    background-color: #25D366;
+    color: var(--claro);
+    padding: 16px 45px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 50px;
+    box-shadow: 0 4px 25px rgba(37, 211, 102, 0.3);
+    transition: transform 0.2s, background-color 0.3s;
+}
+
+.btn-whats:hover {
+    background-color: #20ba5a;
+    transform: scale(1.05);
+}
+
+/* ==========================================
+   RODAPÉ
+   ========================================== */
+footer {
+    background-color: #0b0b0c;
+    color: #666;
+    padding: 25px 0;
+    font-size: 0.9rem;
+    border-top: 1px solid #1a1a1c;
+}
+
+.container-footer {
+    padding: 5px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.creditos {
+    font-weight: 600;
+    color: var(--ouro);
+}
+
+/* ==========================================
+   RESPONSIVIDADE (CELULAR / TABLET)
+   ========================================== */
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .hero-texto {
+        text-align: center;
+    }
+    .hero-texto h1 {
+        font-size: 2.5rem;
+    }
+    .hero-imagem img {
+        height: 280px;
+    }
+    .insta-texto h2 {
+        text-align: center;
+    }
+    .linha-decorativa.lateral {
+        margin: 0 auto 25px auto;
+    }
+    .insta-container {
+        text-align: center;
+        flex-direction: column;
+    }
+    .ingredientes {
+        height: auto; /* Deixa o texto fluir livre no telemóvel */
+    }
+}
+
+@media (max-width: 600px) {
+    .container-footer {
+        flex-direction: column;
+        text-align: center;
+    }
+}
